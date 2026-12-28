@@ -1,0 +1,30 @@
+
+:root{color-scheme:dark;--fondo:#171226;--roca:#231b38;--texto:#f1ecff;--suave:#b7acd4;--antorcha:#ffb03a;--cristal:#48e5d0}
+@media (prefers-color-scheme:light){:root{color-scheme:light;--fondo:#f3f0fb;--roca:#fff;--texto:#1d1533;--suave:#574b75;--antorcha:#ffa71f;--cristal:#08776b}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--fondo);color:var(--texto);font:400 1.05rem/1.6 Outfit,system-ui,sans-serif;min-height:100vh}
+h1,h2{font-family:"Chakra Petch",Impact,sans-serif;line-height:1.1}
+h1{font-size:clamp(2rem,8vw,3.5rem);overflow-wrap:anywhere}
+h2{font-size:1.5rem;margin-bottom:.75rem}
+nav{display:flex;justify-content:center;flex-wrap:wrap;gap:1.5rem;padding:1rem}
+body:has(.perfil) nav{display:none}
+nav a{color:var(--suave);text-decoration:none}
+nav a[aria-current],nav a:hover{color:var(--texto);border-bottom:3px solid var(--antorcha)}
+.titulo{text-align:center;padding:2.5rem 1rem 1.5rem}
+main{width:100%;max-width:30rem;margin:auto;padding:0 1.25rem}
+section{margin-bottom:1.5rem}
+ul,ol{padding-left:1.25rem}
+li span{display:block;color:var(--suave)}
+.boton{display:block;width:100%;text-align:center;text-decoration:none;font:600 1.05rem Outfit,system-ui,sans-serif;padding:.9rem;border:2px solid var(--cristal);border-radius:8px;background:var(--roca);color:var(--texto);cursor:pointer;margin-top:.75rem}
+.boton:hover{filter:brightness(1.2)}
+.boton:focus-visible{outline:3px solid var(--antorcha)}
+.cueva{background:var(--antorcha);border-color:var(--antorcha);color:#1d1533;font:700 1.5rem "Chakra Petch",Impact,sans-serif;padding:1.4rem;margin:0 0 2rem;box-shadow:0 0 30px rgba(255,176,58,.5)}
+.panel{background:var(--roca);border-radius:8px;padding:1.5rem;text-align:center}
+.panel p{color:var(--suave)}
+footer{text-align:center;color:var(--suave);padding:2rem 1rem}
+.red{transition:background .2s,border-color .2s,box-shadow .2s}
+.red:is(:hover,:focus-visible){filter:none;color:#fff}
+.red[href*="youtube.com"]:is(:hover,:focus-visible){background:#c4001d;border-color:#c4001d}
+.red[href*="twitch.tv"]:is(:hover,:focus-visible){background:#772ce8;border-color:#772ce8}
+.red[href*="tiktok.com"]:is(:hover,:focus-visible){background:#010101;border-color:#25f4ee;box-shadow:4px 4px 0 #fe2c55}
+.red[href*="instagram.com"]:is(:hover,:focus-visible){background:linear-gradient(45deg,#c96a12,#d62976 50%,#4f5bd5);border-color:#d62976}

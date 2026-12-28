@@ -1,33 +1,31 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="styles.css">
-    <title>Discord - RoxterYT</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RoxterYT</title>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@700&family=Outfit:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+<style>
+body:has(.perfil) nav{display:none}
+.boton.red{transition:background .2s,border-color .2s,box-shadow .2s}
+.boton.red:is(:hover,:focus-visible,:active){filter:none;color:#fff}
+.boton.red[href*="youtube.com"]:is(:hover,:focus-visible,:active){background:#c4001d;border-color:#c4001d}
+.boton.red[href*="twitch.tv"]:is(:hover,:focus-visible,:active){background:#772ce8;border-color:#772ce8}
+.boton.red[href*="tiktok.com"]:is(:hover,:focus-visible,:active){background:#010101;border-color:#25f4ee;box-shadow:4px 4px 0 #fe2c55}
+.boton.red[href*="instagram.com"]:is(:hover,:focus-visible,:active){background:linear-gradient(45deg,#c96a12,#d62976 50%,#4f5bd5);border-color:#d62976}
+</style>
 </head>
 <body>
-    <header>
-        <div class="logo">
-            <img src="images/logo.png">
-        </div>
-        <nav>
-            <ul>
-                <li><a class="activo"href="index.html">INICIO</a></li>
-                <li><a href="links/links.html">LINKS</a></li>
-                <li><a href="discord.html">DISCORD</a></li>
-                <li><a href="servermc.html">SERVER MC</a></li>
-            </ul>
-        </nav>
-    </header>
-    <div class="principal">
-        <div class="contenido">
-            <h1>AQUI NO HAY NADA AUN, PERO PUEDES EXPLORAR OTRAS PÁGINAS COMO <a href="servermc.html">SERVER DE MC</a></h1>
-        </div>
-    </div>
-    <footer>
-        <p><b>RoxterYT</b></p>
-    </footer>
+<nav><a href="index.html" aria-current="page">Inicio</a><a href="estado.html">Server</a><a href="descargas.html">Descargas</a></nav>
+<div class="titulo perfil"><h1>RoxterYT</h1><p>Todas mis redes en un sitio.</p></div>
+<main><section class="enlaces">
+<a class="boton cueva" href="discord.html">⛏ LaCuevaDeRoxter</a>
+<a class="boton red" href="https://www.youtube.com/@roxtervr">YouTube</a>
+<a class="boton red" href="https://www.twitch.tv/roxteryt">Twitch</a>
+<a class="boton red" href="https://www.tiktok.com/@roxteryt">TikTok</a>
+<a class="boton red" href="https://www.instagram.com/roxteryt/">Instagram</a>
+</section></main>
+<script src="config.js"></script>
 </body>
-
 </html>

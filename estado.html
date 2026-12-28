@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Server | LaCuevaDeRoxter</title>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@700&family=Outfit:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+<style>
+.panel .ip{font-size:1.5rem;color:var(--texto);overflow-wrap:anywhere}
+#info{margin-top:1.25rem}
+#lista{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center}
+#lista li{border:1px solid var(--cristal);padding:.5rem .75rem;border-radius:8px;display:flex;align-items:center;gap:.5rem;background:var(--roca)}
+#lista li img{width:28px;height:28px;border-radius:4px;object-fit:cover;background:#000}
+.stats{display:flex;flex-wrap:wrap;gap:1rem;justify-content:center;margin:1rem 0}
+.stat{background:var(--roca);border:1px solid var(--cristal);border-radius:8px;padding:.85rem 1.25rem;min-width:110px;text-align:center}
+.stat b{display:block;font-size:1.35rem;color:var(--antorcha);font-family:"Chakra Petch",Impact,sans-serif}
+.stat span{color:var(--suave);font-size:.85rem}
+.icono{width:64px;height:64px;border-radius:10px;object-fit:cover;border:2px solid var(--cristal);margin:0 auto .75rem;display:block}
+.actualizado{margin-top:1rem;color:var(--suave);font-size:.85rem}
+.jugadores-vacio{color:var(--suave);font-style:italic;text-align:center;padding:1rem}
+</style>
+</head>
+<body>
+<nav><a href="index.html">Inicio</a><a href="estado.html" aria-current="page">Server</a><a href="descargas.html">Descargas</a><a href="discord.html">Discord</a></nav>
+<div class="titulo"><h1>LaCuevaDeRoxter</h1></div>
+<main><section>
+<div class="panel" aria-live="polite">
+<img id="icono" src="" alt="Icono del servidor" class="icono" style="display:none">
+<h2 id="estado">Comprobando…</h2>
+<p id="motd" style="color:var(--suave);margin:.5rem 0 1rem"></p>
+<p class="ip">IP: <strong id="ip"></strong></p>
+<div class="stats" id="stats"></div>
+<button class="boton" id="copiar">Copiar IP</button>
+<p id="info"></p>
+<p id="jugadores"></p>
+<ul id="lista"></ul>
+<p class="actualizado" id="actualizado"></p>
+</div>
+<a class="boton" href="descargas.html">Descargas</a>
+</section></main>
+<script src="config.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const IP_DISPLAY = IP_SERVER.includes(":") ? IP_SERVER.split(":")[0] : IP_SERVER;
+const PUERTO = IP_SERVER.includes(":") ? IP_SERVER.split(":")[1] : "25565";
+$("ip").textContent = IP_SERVER;
+
+$("copiar").onclick = () => navigator.clipboard.writeText(IP_SERVER).then(() => {
+  const texto = $("copiar").textContent;
+  $("copiar").textContent = "IP copiada";
+  setTimeout(() => { $("copiar").textContent = texto; }, 1500);
+});
+
+async function mirar() {
+  try {
+    const r = await fetch("https://api.mcsrvstat.us/3/" + encodeURIComponent(IP_SERVER));
+    if (!r.ok) throw new Error();
+    const d = await r.json();
+
+    $("estado").textContent = d.online ? "🟢 Encendido" : "🔴 Apagado";
+    $("estado").style.color = d.online ? "var(--antorcha)" : "var(--suave)";
+
+    if (d.motd?.clean) $("motd").textContent = d.motd.clean.join(" ");
+    if (d.icon) {
+      $("icono").src = "data:image/png;base64," + d.icon;
+      $("icono").style.display = "block";
+    }
+
+    const stats = [];
+    if (d.version) stats.push({valor: d.version, etiqueta: "Versión"});
+    stats.push({valor: PUERTO, etiqueta: "Puerto"});
+    if (d.players) stats.push({valor: d.players.online + " / " + d.players.max, etiqueta: "Jugadores"});
+    if (typeof d.ping === "number") stats.push({valor: d.ping + " ms", etiqueta: "Latencia"});
+    $("stats").innerHTML = stats.map(s => `
+      <div class="stat"><b>${s.valor}</b><span>${s.etiqueta}</span></div>
+    `).join("");
+
+    $("info").textContent = d.online ? `${d.players.online} de ${d.players.max} jugadores conectados` : "";
+    const nombres = d.online ? (d.players.list?.map(j => ({name: j.name, uuid: j.uuid})) ?? []) : [];
+    if (d.online && nombres.length) {
+      $("jugadores").textContent = "Jugadores conectados:";
+      $("lista").replaceChildren(...nombres.map(j => {
+        const li = document.createElement("li");
+        li.innerHTML = `<img src="https://mc-heads.net/head/${j.uuid}.png" alt="${j.name}"><span>${j.name}</span>`;
+        return li;
+      }));
+    } else if (d.online) {
+      $("jugadores").textContent = "No hay nadie conectado.";
+      $("jugadores").className = "jugadores-vacio";
+      $("lista").replaceChildren();
+    } else {
+      $("jugadores").textContent = "";
+      $("lista").replaceChildren();
+    }
+    $("actualizado").textContent = "Actualizado: " + new Date().toLocaleTimeString("es-ES", {hour:"2-digit",minute:"2-digit"});
+  } catch {
+    $("estado").textContent = "No se pudo consultar";
+    $("estado").style.color = "var(--suave)";
+    $("info").textContent = "";
+    $("jugadores").textContent = "";
+    $("lista").replaceChildren();
+    $("actualizado").textContent = "Actualizado: " + new Date().toLocaleTimeString("es-ES", {hour:"2-digit",minute:"2-digit"});
+  }
+}
+mirar();
+setInterval(mirar, 60000);
+</script>
+</body>
+</html>

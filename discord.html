@@ -1,37 +1,45 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="styles.css">
-    <title>Discord - RoxterYT</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Discord | LaCuevaDeRoxter</title>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@700&family=Outfit:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+<style>
+.widget{background:var(--roca);border:1px solid var(--cristal);border-radius:8px;overflow:hidden;aspect-ratio:16/9;width:100%;max-width:40rem;margin:0 auto 1.5rem}
+.panel{text-align:center}
+.avisar{color:var(--suave);font-size:.9rem;margin-top:.75rem}
+</style>
 </head>
-
 <body>
-    <header>
-        <div class="logo">
-            <img src="images/logo.png">
-        </div>
-        <nav>
-            <ul>
-                <li><a href="index.html">INICIO</a></li>
-                <li><a href="links/links.html">LINKS</a></li>
-                <li><a class="activo" href="discord.html">DISCORD</a></li>
-                <li><a href="servermc.html">SERVER MC</a></li>
-            </ul>
-        </nav>
-    </header>
-
-    <div class="principal">
-        <div class="contenido">
-            <h1 class="centrado">DISCORD</h1>
-            <iframe class="discordframe" src="https://discord.com/widget?id=1137727382762029106&theme=dark" width="350" height="500" allowtransparency="true" frameborder="0" sandbox="allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts"></iframe>
-        </div>
-    </div>
-    <footer>
-        <p><b>RoxterYT</b></p>
-    </footer>
+<nav><a href="index.html">Inicio</a><a href="estado.html">Server</a><a href="descargas.html">Descargas</a><a href="discord.html" aria-current="page">Discord</a></nav>
+<div class="titulo"><h1>Discord</h1><p>Únete a la comunidad de LaCuevaDeRoxter.</p></div>
+<main><section>
+<div class="panel">
+<iframe class="widget" src="" title="Widget de Discord" loading="lazy"></iframe>
+<a class="boton cueva" id="unirse" href="#">Unirse al Discord</a>
+<p class="avisar" id="avisar"></p>
+</div>
+</section></main>
+<script src="config.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const iframe = $("widget") || document.querySelector("iframe.widget");
+if (DISCORD_SERVER_ID && DISCORD_SERVER_ID !== "TU_ID_DE_SERVIDOR") {
+  iframe.src = "https://discord.com/widget?id=" + DISCORD_SERVER_ID;
+} else {
+  iframe.style.display = "none";
+  $("avisar").textContent = "Configura DISCORD_SERVER_ID en config.js para mostrar el widget.";
+}
+const btn = $("unirse");
+if (DISCORD_INVITE && DISCORD_INVITE !== "https://discord.gg/tu_codigo") {
+  btn.href = DISCORD_INVITE;
+} else {
+  btn.textContent = "Configura DISCORD_INVITE en config.js";
+  btn.style.opacity = ".6";
+  btn.onclick = (e) => e.preventDefault();
+}
+</script>
 </body>
-
 </html>
