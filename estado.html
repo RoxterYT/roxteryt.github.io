@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Server | LaCuevaDeRoxter</title>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@700&family=Outfit:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+<style>
+.panel .ip{font-size:1.5rem;color:var(--texto);overflow-wrap:anywhere}
+#info{margin-top:1.25rem}
+#lista{list-style:none;padding:0}
+#lista li{border-top:1px solid var(--cristal);padding:.4rem}
+</style>
+</head>
+<body>
+<nav><a href="index.html">Inicio</a><a href="estado.html" aria-current="page">Server</a><a href="descargas.html">Descargas</a></nav>
+<div class="titulo"><h1>LaCuevaDeRoxter</h1></div>
+<main><section>
+<div class="panel" aria-live="polite">
+<h2 id="estado">Comprobando…</h2>
+<p class="ip">IP: <strong id="ip"></strong></p>
+<button class="boton" id="copiar">Copiar IP</button>
+<p id="info"></p>
+<ul id="lista"></ul>
+</div>
+<a class="boton" href="descargas.html">Descargas</a>
+</section></main>
+<script src="config.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+$("ip").textContent = IP_SERVER;
+$("copiar").onclick = () => navigator.clipboard.writeText(IP_SERVER).then(() => $("copiar").textContent = "IP copiada");
+
+async function mirar() {
+  try {
+    const r = await fetch("https://api.mcsrvstat.us/3/" + encodeURIComponent(IP_SERVER));
+    if (!r.ok) throw new Error();
+    const d = await r.json();
+    $("estado").textContent = d.online ? "🟢 Encendido" : "🔴 Apagado";
+    $("info").textContent = d.online ? `${d.players.online} de ${d.players.max} jugadores conectados` : "";
+    const nombres = d.online ? d.players.list?.map(j => j.name) ?? [] : [];
+    $("lista").replaceChildren(...nombres.map(n => Object.assign(document.createElement("li"), { textContent: n })));
+  } catch {
+    $("estado").textContent = "No se pudo consultar";
+    $("info").textContent = "";
+    $("lista").replaceChildren();
+  }
+}
+mirar();
+setInterval(mirar, 60000);
+</script>
+</body>
+</html>
