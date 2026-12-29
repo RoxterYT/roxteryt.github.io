@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eventos del Servidor | LaCuevaDeRoxter</title>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@700&family=Outfit:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+<link rel="icon" href="img/icono.png" type="image/png">
+</head>
+<body>
+<header>
+  <nav class="navbar contenedor">
+    <div class="logo">RoxterYT</span></div>
+    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">☰</button>
+    <div class="nav-enlaces" id="navEnlaces">
+      <a href="index.html">Inicio</a>
+      <a href="discord.html">Discord</a>
+      <a href="servermc.html">ServerMC</a>
+    </div>
+  </nav>
+</header>
+
+<section class="seccion">
+  <div class="contenedor">
+    <div class="titulo-seccion">
+      <h1>Eventos del Servidor</h1>
+      <p>Entérate de los próximos eventos de la comunidad de LaCuevaDeRoxter. Reemplaza las imágenes de ejemplo por tus propias capturas.</p>
+    </div>
+
+    <div class="evento-grid" id="eventos" style="max-width:900px;margin:0 auto">
+      <div class="paso">
+        <h2>Concurso de Casas</h2>
+        <img src="img/eventos/concurso-casas.jpg" alt="Concurso de Casas" style="width:100%;max-height:300px;object-fit:cover;border-radius:var(--radius-sm);border:1px solid var(--borde);margin-bottom:1rem;display:block;margin:0 auto 1rem;">
+        <p>¿Te gusta construir? Participa en nuestro concurso mensual de casas. La comunidad vota su favorita y el ganador recibe un reconocimiento especial en el servidor y en el Discord.</p>
+      </div>
+
+      <div class="paso">
+        <h2>Evento de PvP</h2>
+        <img src="img/eventos/pvp.jpg" alt="Evento de PvP" style="width:100%;max-height:300px;object-fit:cover;border-radius:var(--radius-sm);border:1px solid var(--borde);margin-bottom:1rem;display:block;margin:0 auto 1rem;">
+        <p>Demuestra quién es el mejor combatiente del servidor en nuestro torneo mensual de PvP. Premios para los primeros puestos.</p>
+      </div>
+
+      <div class="paso">
+        <h2>Búsqueda del Tesoro</h2>
+        <img src="img/eventos/tesoro.jpg" alt="Búsqueda del Tesoro" style="width:100%;max-height:300px;object-fit:cover;border-radius:var(--radius-sm);border:1px solid var(--borde);margin-bottom:1rem;display:block;margin:0 auto 1rem;">
+        <p>Sigue las pistas y encuentra el tesoro escondido por el servidor. El primero en llegar se lleva el botín completo.</p>
+      </div>
+
+      <div class="paso">
+        <h2>Noche de Minijuegos</h2>
+        <img src="img/eventos/minijuegos.jpg" alt="Noche de Minijuegos" style="width:100%;max-height:300px;object-fit:cover;border-radius:var(--radius-sm);border:1px solid var(--borde);margin-bottom:1rem;display:block;margin:0 auto 1rem;">
+        <p>Todos los viernes nos reunimos para jugar minijuegos creados por la comunidad. Parkour, spleef, carreras y más.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="contenedor">
+    <p>© 2026 RoxterYT. Eventos del servidor de Minecraft LaCuevaDeRoxter.</p>
+  </div>
+</footer>
+
+<script src="config.js"></script>
+<script>
+  const menuToggle = document.getElementById("menuToggle");
+  const navEnlaces = document.getElementById("navEnlaces");
+  menuToggle.addEventListener("click", () => navEnlaces.classList.toggle("abierto"));
+  navEnlaces.querySelectorAll("a").forEach((enlace) => {
+    enlace.addEventListener("click", () => navEnlaces.classList.remove("abierto"));
+  });
+</script>
+</body>
+</html>

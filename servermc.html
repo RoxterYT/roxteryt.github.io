@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ServerMC | LaCuevaDeRoxter</title>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@700&family=Outfit:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+<link rel="icon" href="img/icono.png" type="image/png">
+</head>
+<body>
+<header>
+  <nav class="navbar contenedor">
+    <div class="logo">RoxterYT</span></div>
+    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">☰</button>
+    <div class="nav-enlaces" id="navEnlaces">
+      <a href="index.html">Inicio</a>
+      <a href="discord.html">Discord</a>
+      <a href="servermc.html" aria-current="page">ServerMC</a>
+    </div>
+  </nav>
+</header>
+
+<section class="seccion">
+  <div class="contenedor">
+    <div class="titulo-seccion">
+      <h1>ServerMC</h1>
+      <p>Acceso rápido a cada apartado del servidor de Minecraft de LaCuevaDeRoxter.</p>
+    </div>
+
+    <div class="tabla-menu">
+      <a class="boton-tabla" href="descargas.html">
+        <span class="icono">🧩</span>
+        <span>Modpack</span>
+      </a>
+
+      <a class="boton-tabla" href="zonas.html#zonas">
+        <span class="icono">🏘️</span>
+        <span>Zonas</span>
+      </a>
+
+      <a class="boton-tabla" href="eventos.html#eventos">
+        <span class="icono">📅</span>
+        <span>Eventos</span>
+      </a>
+
+      <a class="boton-tabla" href="estado.html">
+        <span class="icono">🟢</span>
+        <span>Estado del servidor</span>
+      </a>
+
+      <a class="boton-tabla" href="app-estado.html">
+        <span class="icono">📱</span>
+        <span>Estado (App)</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="contenedor">
+    <p>© 2026 RoxterYT. ServerMC de LaCuevaDeRoxter.</p>
+  </div>
+</footer>
+
+<script src="config.js"></script>
+<script>
+  const menuToggle = document.getElementById("menuToggle");
+  const navEnlaces = document.getElementById("navEnlaces");
+  menuToggle.addEventListener("click", () => navEnlaces.classList.toggle("abierto"));
+  navEnlaces.querySelectorAll("a").forEach((enlace) => {
+    enlace.addEventListener("click", () => navEnlaces.classList.remove("abierto"));
+  });
+</script>
+</body>
+</html>

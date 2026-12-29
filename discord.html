@@ -6,38 +6,71 @@
 <title>Discord | LaCuevaDeRoxter</title>
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@700&family=Outfit:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="estilo.css">
-<style>
-.widget{background:var(--roca);border:1px solid var(--cristal);border-radius:8px;overflow:hidden;aspect-ratio:16/9;width:100%;max-width:40rem;margin:0 auto 1.5rem}
-.panel{text-align:center}
-.avisar{color:var(--suave);font-size:.9rem;margin-top:.75rem}
-</style>
+<link rel="icon" href="img/icono.png" type="image/png">
 </head>
 <body>
-<nav><a href="index.html">Inicio</a><a href="estado.html">Server</a><a href="descargas.html">Descargas</a><a href="discord.html" aria-current="page">Discord</a></nav>
-<div class="titulo"><h1>Discord</h1><p>Únete a la comunidad de LaCuevaDeRoxter.</p></div>
-<main><section>
-<div class="panel">
-<iframe class="widget" src="" title="Widget de Discord" loading="lazy"></iframe>
-<a class="boton cueva" id="unirse" href="#">Unirse al Discord</a>
-<p class="avisar" id="avisar"></p>
-</div>
-</section></main>
+<header>
+  <nav class="navbar contenedor">
+    <div class="logo">RoxterYT</span></div>
+    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">☰</button>
+    <div class="nav-enlaces" id="navEnlaces">
+      <a href="index.html">Inicio</a>
+      <a href="discord.html" aria-current="page">Discord</a>
+      <a href="servermc.html">ServerMC</a>
+    </div>
+  </nav>
+</header>
+
+<section class="seccion">
+  <div class="contenedor">
+    <div class="titulo-seccion">
+      <h1>Discord</h1>
+      <p>Únete a la comunidad, chatea con otros jugadores y recibe avisos del servidor.</p>
+    </div>
+
+    <div class="discord-wrap">
+      <div class="widget-wrap">
+        <iframe src="" title="Widget de Discord" loading="lazy"></iframe>
+      </div>
+      <a class="boton boton--primario" id="unirse" href="#">Unirse al Discord</a>
+      <p class="avisar" id="avisar"></p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="contenedor">
+    <p>© 2026 RoxterYT.</p>
+  </div>
+</footer>
+
 <script src="config.js"></script>
 <script>
 const $ = id => document.getElementById(id);
-const iframe = $("widget") || document.querySelector("iframe.widget");
+const iframe = document.querySelector("iframe");
+const btn = $("unirse");
+const avisar = $("avisar");
+
+const menuToggle = document.getElementById("menuToggle");
+const navEnlaces = document.getElementById("navEnlaces");
+menuToggle.addEventListener("click", () => navEnlaces.classList.toggle("abierto"));
+navEnlaces.querySelectorAll("a").forEach((enlace) => {
+  enlace.addEventListener("click", () => navEnlaces.classList.remove("abierto"));
+});
+
 if (DISCORD_SERVER_ID && DISCORD_SERVER_ID !== "TU_ID_DE_SERVIDOR") {
   iframe.src = "https://discord.com/widget?id=" + DISCORD_SERVER_ID;
 } else {
   iframe.style.display = "none";
-  $("avisar").textContent = "Configura DISCORD_SERVER_ID en config.js para mostrar el widget.";
+  avisar.textContent = "Configura DISCORD_SERVER_ID en config.js para mostrar el widget.";
 }
-const btn = $("unirse");
+
 if (DISCORD_INVITE && DISCORD_INVITE !== "https://discord.gg/tu_codigo") {
   btn.href = DISCORD_INVITE;
 } else {
   btn.textContent = "Configura DISCORD_INVITE en config.js";
-  btn.style.opacity = ".6";
+  btn.style.opacity = "0.6";
+  btn.classList.add("deshabilitado");
   btn.onclick = (e) => e.preventDefault();
 }
 </script>

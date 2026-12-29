@@ -3,29 +3,91 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RoxterYT</title>
+<title>RoxterYT | La Cueva de Roxter</title>
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@700&family=Outfit:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="estilo.css">
-<style>
-body:has(.perfil) nav{display:none}
-.boton.red{transition:background .2s,border-color .2s,box-shadow .2s}
-.boton.red:is(:hover,:focus-visible,:active){filter:none;color:#fff}
-.boton.red[href*="youtube.com"]:is(:hover,:focus-visible,:active){background:#c4001d;border-color:#c4001d}
-.boton.red[href*="twitch.tv"]:is(:hover,:focus-visible,:active){background:#772ce8;border-color:#772ce8}
-.boton.red[href*="tiktok.com"]:is(:hover,:focus-visible,:active){background:#010101;border-color:#25f4ee;box-shadow:4px 4px 0 #fe2c55}
-.boton.red[href*="instagram.com"]:is(:hover,:focus-visible,:active){background:linear-gradient(45deg,#c96a12,#d62976 50%,#4f5bd5);border-color:#d62976}
-</style>
+<link rel="icon" href="img/icono.png" type="image/png">
 </head>
 <body>
-<nav><a href="index.html" aria-current="page">Inicio</a><a href="estado.html">Server</a><a href="descargas.html">Descargas</a></nav>
-<div class="titulo perfil"><h1>RoxterYT</h1><p>Todas mis redes en un sitio.</p></div>
-<main><section class="enlaces">
-<a class="boton cueva" href="discord.html">⛏ LaCuevaDeRoxter</a>
-<a class="boton red" href="https://www.youtube.com/@roxtervr">YouTube</a>
-<a class="boton red" href="https://www.twitch.tv/roxteryt">Twitch</a>
-<a class="boton red" href="https://www.tiktok.com/@roxteryt">TikTok</a>
-<a class="boton red" href="https://www.instagram.com/roxteryt/">Instagram</a>
-</section></main>
+<header>
+  <nav class="navbar contenedor">
+    <div class="logo">RoxterYT</span></div>
+    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">☰</button>
+    <div class="nav-enlaces" id="navEnlaces">
+      <a href="index.html" aria-current="page">Inicio</a>
+      <a href="discord.html">Discord</a>
+      <a href="servermc.html">ServerMC</a>
+    </div>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="contenedor">
+    <h1>La Cueva de Roxter</h1>
+    <p>Servidor de Minecraft, comunidad de Discord y modpack Premium y No Premium, todo en el mismo sitio.</p>
+    <div class="botones-hero">
+      <a class="boton boton--primario" href="discord.html">
+        <span>📍 Unete a Discord</span>
+      </a>
+      <a class="boton boton--secundario" href="estado.html">
+        <span>🟢 Estado del servidor de MC</span>
+      </a>
+      <a class="boton boton--outline" href="descargas.html">
+        <span>🧩 Modpack del Server</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+
+<section class="seccion">
+  <div class="contenedor">
+    <div class="titulo-seccion">
+      <h2>¿Qué encuentras aquí?</h2>
+      <p>Todo lo que necesitas para unirte a la comunidad y jugar en el servidor.</p>
+    </div>
+
+    <div class="stats-grid" style="text-align:left">
+      <div class="tarjeta">
+        <h3>🟢 Servidor de Minecraft</h3>
+        <p>Consulta el estado en tiempo real, copia la IP y mira quién está conectado ahora mismo.</p>
+        <a class="boton boton--secundario" href="estado.html">Ver estado del servidor</a>
+      </div>
+      <div class="tarjeta">
+        <h3>💬 Comunidad de Discord</h3>
+        <p>Chatea y juega con otros jugadores, recibe avisos del servidor y participa en la comunidad LaCuevaDeRoxter.</p>
+        <a class="boton boton--secundario" href="discord.html">Unirme al Discord</a>
+      </div>
+      <div class="tarjeta">
+        <h3>🧩 Modpacks y Launcher</h3>
+        <p>Descarga el modpack del Server.</p>
+        <a class="boton boton--secundario" href="descargas.html">Ver descargas</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="contenedor">
+    <p>© 2026 RoxterYT. Hecho para la comunidad de LaCuevaDeRoxter.</p>
+  </div>
+</footer>
+
 <script src="config.js"></script>
+<script>
+  const menuToggle = document.getElementById("menuToggle");
+  const navEnlaces = document.getElementById("navEnlaces");
+
+  menuToggle.addEventListener("click", () => {
+    navEnlaces.classList.toggle("abierto");
+  });
+
+  // Cerrar menú al hacer clic en un enlace
+  navEnlaces.querySelectorAll("a").forEach((enlace) => {
+    enlace.addEventListener("click", () => {
+      navEnlaces.classList.remove("abierto");
+    });
+  });
+</script>
 </body>
 </html>

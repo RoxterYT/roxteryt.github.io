@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#070a14">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Roxter Estado">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="img/icono.png" type="image/png">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@700&family=Outfit:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+<title>RoxterYT | Estado del Servidor</title>
+</head>
+<body>
+<header>
+  <nav class="navbar contenedor">
+    <div class="logo">RoxterYT</span></div>
+    <a href="index.html" class="boton boton--outline" style="padding:0.5rem 1rem;font-size:0.9rem">Web principal</a>
+  </nav>
+</header>
+
+<section class="seccion">
+  <div class="contenedor">
+    <div class="titulo-seccion">
+      <h1>Estado del servidor</h1>
+      <p>Estado en tiempo real del servidor de Minecraft de LaCuevaDeRoxter.</p>
+    </div>
+
+    <div class="panel-estado">
+      <div class="estado-badge estado-badge--desconocido" id="badgeEstado">
+        <span class="punto"></span>
+        <span id="estadoTexto">Comprobando servidor…</span>
+      </div>
+
+      <p class="motd" id="motd"></p>
+
+      <div class="ip-grande">
+        IP: <strong id="ipServidor"></strong>
+      </div>
+
+      <div class="copiar-wrap">
+        <button class="boton boton--primario" id="copiarIP">Copiar IP</button>
+      </div>
+
+      <div class="estado-stats" id="stats"></div>
+    </div>
+
+    <div class="jugadores-section">
+      <h3 id="jugadoresTitulo"><span class="icono">👥</span>Jugadores conectados</h3>
+      <p id="infoJugadores" style="color:var(--texto-suave);margin-bottom:1rem"></p>
+      <div class="lista-jugadores" id="listaJugadores"></div>
+      <p class="jugadores-vacio" id="jugadoresVacio" style="display:none">No hay nadie conectado ahora mismo.</p>
+    </div>
+
+    <p class="actualizado" id="actualizado"></p>
+  </div>
+</section>
+
+<footer>
+  <div class="contenedor">
+    <p>© 2026 RoxterYT. Estado actualizado automáticamente cada minuto.</p>
+  </div>
+</footer>
+
+<script src="config.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const IP_SERVER_LIMPIO = IP_SERVER.includes(":") ? IP_SERVER.split(":")[0] : IP_SERVER;
+
+$("ipServidor").textContent = IP_SERVER;
+
+// Copiar IP
+$("copiarIP").onclick = () => {
+  navigator.clipboard.writeText(IP_SERVER).then(() => {
+    const texto = $("copiarIP").textContent;
+    $("copiarIP").textContent = "IP copiada";
+    setTimeout(() => { $("copiarIP").textContent = texto; }, 1500);
+  });
+};
+
+const badgeEstado = $("badgeEstado");
+const estadoTexto = $("estadoTexto");
+const motdEl = $("motd");
+const statsEl = $("stats");
+const infoJugadores = $("infoJugadores");
+const listaJugadores = $("listaJugadores");
+const jugadoresVacio = $("jugadoresVacio");
+const jugadoresTitulo = $("jugadoresTitulo");
+const actualizado = $("actualizado");
+
+function setEstado(clase, texto, colorTexto) {
+  badgeEstado.className = "estado-badge " + clase;
+  estadoTexto.textContent = texto;
+  if (colorTexto) {
+    estadoTexto.style.color = colorTexto;
+  } else {
+    estadoTexto.style.color = "";
+  }
+}
+
+async function mirar() {
+  try {
+    const r = await fetch("https://api.mcsrvstat.us/3/" + encodeURIComponent(IP_SERVER));
+    if (!r.ok) throw new Error();
+    const d = await r.json();
+
+    const online = d.online === true;
+
+    if (online) {
+      setEstado("estado-badge--online", "🟢 Servidor encendido");
+    } else {
+      setEstado("estado-badge--offline", "🔴 Servidor apagado");
+    }
+
+    if (d.motd?.clean) {
+      motdEl.textContent = d.motd.clean.join(" ");
+    } else {
+      motdEl.textContent = "";
+    }
+
+    const stats = [];
+    if (d.players) stats.push({ valor: d.players.online + " / " + d.players.max, etiqueta: "Jugadores" });
+    if (typeof d.ping === "number") stats.push({ valor: d.ping + " ms", etiqueta: "Latencia" });
+    statsEl.innerHTML = stats.map(s => `
+      <div class="estado-card">
+        <span class="valor">${s.valor}</span>
+        <span class="etiqueta">${s.etiqueta}</span>
+      </div>
+    `).join("");
+
+    infoJugadores.textContent = online
+      ? `${d.players.online} de ${d.players.max} jugadores conectados`
+      : "";
+
+    const nombres = online ? (d.players.list?.map(j => ({ name: j.name, uuid: j.uuid })) ?? []) : [];
+
+    if (online && nombres.length) {
+      jugadoresTitulo.innerHTML = `<span class="icono">👥</span>Jugadores conectados`;
+      jugadoresVacio.style.display = "none";
+      listaJugadores.replaceChildren(
+        ...nombres.map(j => {
+          const div = document.createElement("div");
+          div.className = "jugador";
+          div.innerHTML = `<img class="player-skin" src="https://mc-heads.net/avatar/${encodeURIComponent(j.name)}/32" alt="${j.name}" onerror="this.src='https://mc-heads.net/avatar/Steve/32'; this.alt='${j.name} (sin skin)'"><span>${j.name}</span>`;
+          return div;
+        })
+      );
+    } else if (online) {
+      jugadoresTitulo.innerHTML = `<span class="icono">👥</span>Jugadores conectados`;
+      jugadoresVacio.style.display = "block";
+      listaJugadores.replaceChildren();
+    } else {
+      jugadoresTitulo.innerHTML = `<span class="icono">👥</span>Jugadores conectados`;
+      jugadoresVacio.style.display = "block";
+      listaJugadores.replaceChildren();
+    }
+
+    actualizado.textContent = "Actualizado: " + new Date().toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit" });
+  } catch {
+    setEstado("estado-badge--offline", "🔴 No se pudo consultar el servidor");
+    motdEl.textContent = "";
+    statsEl.innerHTML = "";
+    infoJugadores.textContent = "";
+    listaJugadores.replaceChildren();
+    jugadoresVacio.style.display = "block";
+    jugadoresTitulo.innerHTML = `<span class="icono">👥</span>Jugadores conectados`;
+    actualizado.textContent = "Actualizado: " + new Date().toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit" });
+  }
+}
+
+mirar();
+setInterval(mirar, 60000);
+
+// Registro del service worker para PWA (instalable en Android)
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("sw.js").then(() => {
+    console.log("Service Worker registrado");
+  }).catch(err => {
+    console.log("Error registrando Service Worker:", err);
+  });
+}
+
+// Capturar el evento de instalación (beforeinstallprompt) para mostrar un banner propio si se desea
+let deferredPrompt;
+window.addEventListener("beforeinstallprompt", (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+  // Chrome muestra automáticamente el banner "Agregar a la pantalla de inicio"
+  // en Android si se cumplen los criterios del manifest y el service worker.
+});
+</script>
+</body>
+</html>

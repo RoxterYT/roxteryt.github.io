@@ -1,0 +1,26 @@
+{
+  "name": "RoxterYT — Estado del Servidor",
+  "short_name": "Roxter Estado",
+  "description": "Estado en tiempo real del servidor de Minecraft de LaCuevaDeRoxter. Consulta la IP, quién está conectado y el ping del servidor.",
+  "start_url": "app-estado.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#070a14",
+  "theme_color": "#070a14",
+  "lang": "es",
+  "dir": "ltr",
+  "icons": [
+    {
+      "src": "img/icono.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "img/icono.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

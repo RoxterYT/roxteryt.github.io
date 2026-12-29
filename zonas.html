@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zonas del Servidor | LaCuevaDeRoxter</title>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@700&family=Outfit:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+<link rel="icon" href="img/icono.png" type="image/png">
+</head>
+<body>
+<header>
+  <nav class="navbar contenedor">
+    <div class="logo">Roxter<span class="marca-acento">YT</span></div>
+    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">☰</button>
+    <div class="nav-enlaces" id="navEnlaces">
+      <a href="index.html">Inicio</a>
+      <a href="discord.html">Discord</a>
+      <a href="servermc.html" aria-current="page">ServerMC</a>
+    </div>
+  </nav>
+</header>
+
+<section class="seccion">
+  <div class="contenedor">
+    <div class="titulo-seccion">
+      <h1>Zonas del Servidor</h1>
+      <p>Explora cada zona del servidor de LaCuevaDeRoxter. Reemplaza las imágenes de ejemplo por tus propias capturas.</p>
+    </div>
+
+    <!-- Zonas comunes -->
+    <div id="zonas"></div>
+    <div class="titulo-seccion" style="margin-top:2rem">
+      <h2>🏘️ Zonas Comunes</h2>
+      <p>Lugares donde toda la comunidad puede reunirse, construir y colaborar.</p>
+    </div>
+
+    <div class="zona-grid" style="max-width:900px;margin:0 auto">
+      <div class="paso">
+        <h2>Spawn Principal</h2>
+        <img src="img/zonas/spawn.jpg" alt="Spawn Principal" style="width:100%;max-height:300px;object-fit:cover;border-radius:var(--radius-sm);border:1px solid var(--borde);margin-bottom:1rem;display:block;margin:0 auto 1rem;">
+        <p>Punto de llegada de todos los jugadores. Aquí encontrarás información, reglas y los portales a las demás zonas.</p>
+      </div>
+
+      <div class="paso">
+        <h2>Plaza Central</h2>
+        <img src="img/zonas/plaza.jpg" alt="Plaza Central" style="width:100%;max-height:300px;object-fit:cover;border-radius:var(--radius-sm);border:1px solid var(--borde);margin-bottom:1rem;display:block;margin:0 auto 1rem;">
+        <p>El corazón del servidor. Mercados, tablones de anuncios y el punto de encuentro oficial de LaCuevaDeRoxter.</p>
+      </div>
+
+      <div class="paso">
+        <h2>Granja Comunitaria</h2>
+        <img src="img/zonas/granja.jpg" alt="Granja Comunitaria" style="width:100%;max-height:300px;object-fit:cover;border-radius:var(--radius-sm);border:1px solid var(--borde);margin-bottom:1rem;display:block;margin:0 auto 1rem;">
+        <p>Espacio compartido de cultivos y recursos abiertos para todos los miembros de la comunidad.</p>
+      </div>
+
+      <div class="paso">
+        <h2>Minas Públicas</h2>
+        <img src="img/zonas/minas.jpg" alt="Minas Públicas" style="width:100%;max-height:300px;object-fit:cover;border-radius:var(--radius-sm);border:1px solid var(--borde);margin-bottom:1rem;display:block;margin:0 auto 1rem;">
+        <p>Zonas de extracción segura y organizada, disponibles para cualquier jugador del servidor.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <div class="contenedor">
+    <p>© 2026 RoxterYT. Zonas del servidor de Minecraft LaCuevaDeRoxter.</p>
+  </div>
+</footer>
+
+<script src="config.js"></script>
+<script>
+  const menuToggle = document.getElementById("menuToggle");
+  const navEnlaces = document.getElementById("navEnlaces");
+  menuToggle.addEventListener("click", () => navEnlaces.classList.toggle("abierto"));
+  navEnlaces.querySelectorAll("a").forEach((enlace) => {
+    enlace.addEventListener("click", () => navEnlaces.classList.remove("abierto"));
+  });
+</script>
+</body>
+</html>
